@@ -1,0 +1,2 @@
+ALTER TABLE users
+    ADD COLUMN banner_url VARCHAR(512) NOT NULL DEFAULT '' AFTER avatar_url;

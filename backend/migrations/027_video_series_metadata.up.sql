@@ -1,0 +1,1 @@
+ALTER TABLE videos ADD COLUMN series_title VARCHAR(160) NOT NULL DEFAULT '' AFTER age_rating, ADD COLUMN season_number INT UNSIGNED NOT NULL DEFAULT 0 AFTER series_title, ADD COLUMN episode_number INT UNSIGNED NOT NULL DEFAULT 0 AFTER season_number;

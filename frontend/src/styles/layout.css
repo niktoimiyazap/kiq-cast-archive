@@ -1,0 +1,26 @@
+.app-shell {
+  min-height: 100vh;
+  background: var(--page-bg);
+}
+
+.app-content {
+  min-height: 100vh;
+  padding-top: var(--header-height);
+  padding-left: var(--sidebar-width);
+  background: var(--page-bg);
+}
+
+.app-content > * {
+  width: min(100%, var(--content-max-width));
+  margin-inline: auto;
+}
+
+@media (max-width: 800px) {
+  .app-shell {
+        padding-bottom: calc(68px + env(safe-area-inset-bottom));
+      }
+
+  .app-content {
+        padding-left: 0;
+      }
+}

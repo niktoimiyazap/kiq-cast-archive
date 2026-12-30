@@ -1,0 +1,93 @@
+.tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tooltip__bubble {
+  position: absolute;
+  z-index: 120;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  max-width: 220px;
+  padding: 7px 10px;
+  border-radius: var(--radius-control-compact);
+  background: #292929;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 28%);
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.tooltip--bottom .tooltip__bubble {
+  top: calc(100% + 8px);
+  bottom: auto;
+  transform: translate(-50%, -4px);
+}
+
+.tooltip--top-start .tooltip__bubble {
+  left: 0;
+  transform: translateY(4px);
+}
+
+.tooltip--top-end .tooltip__bubble {
+  right: 0;
+  left: auto;
+  transform: translateY(4px);
+}
+
+.tooltip--right .tooltip__bubble {
+  top: 50%;
+  bottom: auto;
+  left: calc(100% + 8px);
+  transform: translate(-4px, -50%);
+}
+
+.tooltip:hover .tooltip__bubble,
+.tooltip > :focus-visible + .tooltip__bubble {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.tooltip--top-start:hover .tooltip__bubble,
+.tooltip--top-start > :focus-visible + .tooltip__bubble,
+.tooltip--top-end:hover .tooltip__bubble,
+.tooltip--top-end > :focus-visible + .tooltip__bubble {
+  transform: translateY(0);
+}
+
+.tooltip--right:hover .tooltip__bubble,
+.tooltip--right > :focus-visible + .tooltip__bubble {
+  transform: translate(0, -50%);
+}
+
+.tooltip__bubble--portal {
+  z-index: 1000;
+  bottom: auto;
+  opacity: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 800px), (hover: none) {
+  .tooltip__bubble:not(.tooltip__bubble--portal) {
+    display: none;
+  }
+
+  .tooltip__bubble--portal {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip__bubble {
+    transition: none;
+  }
+}

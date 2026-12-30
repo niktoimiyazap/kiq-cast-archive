@@ -1,0 +1,122 @@
+.video-subscribe {
+  position: relative;
+  width: 132px;
+  max-width: 100%;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 16px;
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 700;
+  transition: width 280ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.video-subscribe[aria-pressed='true'] {
+  width: 158px;
+  background: #fff;
+  color: #191919;
+}
+
+.video-subscribe svg {
+  position: absolute;
+  left: 16px;
+  width: 17px;
+  height: 17px;
+  opacity: 0;
+  transform: translateX(-8px) scale(0.8);
+  transition: opacity 180ms ease 70ms, transform 220ms ease 70ms;
+}
+
+.video-subscribe span {
+  position: absolute;
+  white-space: nowrap;
+  transition: opacity 150ms ease, transform 220ms ease;
+}
+
+.video-subscribe__active {
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+.video-subscribe[aria-pressed='true'] svg,
+.video-subscribe[aria-pressed='true'] .video-subscribe__active {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.video-subscribe[aria-pressed='true'] .video-subscribe__active {
+  transform: translateX(11px);
+}
+
+.video-subscribe[aria-pressed='true'] .video-subscribe__default {
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+.video-subscribe--edit {
+  width: auto;
+  min-width: 132px;
+  gap: 8px;
+  padding-inline: 15px;
+  background: var(--color-surface);
+  text-decoration: none;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.video-subscribe--edit svg,
+.video-subscribe--edit span {
+  position: static;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.video-subscribe--edit svg {
+  flex: 0 0 auto;
+}
+
+.video-subscribe--edit:hover {
+  background: var(--color-surface-hover);
+}
+
+.video-subscribe:hover:not(.video-subscribe--edit) {
+  background: var(--color-accent-bright);
+}
+
+.video-subscribe[aria-pressed='true']:hover {
+  background: #e8e8e8;
+}
+
+.video-subscribe:active {
+  transform: scale(0.97);
+}
+
+.video-subscribe:focus-visible {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+  .video-subscribe {
+    width: 125px;
+    padding-inline: 14px;
+    border-radius: 14px;
+  }
+
+  .video-subscribe[aria-pressed='true'] {
+    width: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-subscribe,
+  .video-subscribe svg,
+  .video-subscribe span {
+    transition: none;
+  }
+}

@@ -1,0 +1,116 @@
+.video-reactions {
+  width: 143px;
+  height: 44px;
+  flex: 0 0 143px;
+  margin-left: 0;
+  display: grid;
+  grid-template-columns: 86px 1px 56px;
+  align-items: center;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+
+.video-reactions > .tooltip {
+  width: 100%;
+  height: 44px;
+}
+
+.video-reactions .reaction-button {
+  width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.video-reactions .reaction-button img {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  object-fit: contain;
+}
+
+.video-reactions .reaction-button__count {
+  min-width: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+.video-reactions__divider {
+  width: 1px;
+  height: 24px;
+  background: rgb(187 187 187 / 35%);
+}
+
+.video-reactions .reaction-button:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  filter: none;
+  transform: none;
+}
+
+.video-reactions .reaction-button[aria-pressed='true'] {
+  background: #fff !important;
+  color: #000;
+}
+
+.video-reactions .reaction-button[aria-pressed='true'] img {
+  filter: brightness(0);
+}
+
+.video-reactions .reaction-button:active:not(:disabled) {
+  transform: none;
+}
+
+.video-reactions .reaction-button:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: -2px;
+}
+
+.video-reactions.is-compact {
+  width: 110px;
+  height: 33px;
+  flex-basis: 110px;
+  margin-left: 0;
+  grid-template-columns: 61px 1px 48px;
+  border-radius: var(--radius-control-compact);
+}
+
+.video-reactions.is-compact > .tooltip,
+.video-reactions.is-compact .reaction-button {
+  height: 33px;
+}
+
+.video-reactions.is-compact .reaction-button {
+  gap: 5px;
+}
+
+.video-reactions.is-compact .reaction-button img {
+  width: 16px;
+  height: 16px;
+  flex-basis: 16px;
+}
+
+.video-reactions.is-compact .reaction-button__count {
+  min-width: 10px;
+  font-size: 12px;
+}
+
+.video-reactions.is-compact .video-reactions__divider {
+  height: 20px;
+}
+
+@media (max-width: 800px) {
+  .video-reactions {
+    margin-left: 0;
+    border-radius: 14px;
+  }
+}

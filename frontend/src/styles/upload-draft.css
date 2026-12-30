@@ -1,0 +1,137 @@
+﻿.upload-draft-reminder {
+  position: fixed;
+  z-index: 180;
+  right: 22px;
+  bottom: 22px;
+  width: min(360px, calc(100vw - 32px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 7px;
+  border-radius: var(--radius-card);
+  background: var(--color-chrome);
+  animation: upload-draft-reminder-in 180ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.upload-draft-reminder__main {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+}
+
+.upload-draft-reminder__main:hover {
+  background: rgb(255 255 255 / 4%);
+}
+
+.upload-draft-reminder__preview {
+  width: 96px;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #000;
+}
+
+.upload-draft-reminder__preview video,
+.upload-draft-reminder__preview img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.upload-draft-reminder__preview video {
+  object-fit: cover;
+}
+
+.upload-draft-reminder__preview img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  opacity: .7;
+}
+
+.upload-draft-reminder__copy {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.upload-draft-reminder__copy strong,
+.upload-draft-reminder__copy span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upload-draft-reminder__copy strong {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.upload-draft-reminder__copy span {
+  color: rgb(255 255 255 / 48%);
+  font-size: var(--text-xs);
+  font-weight: 550;
+}
+
+.upload-draft-reminder__discard {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-control-compact);
+  background: transparent;
+  color: rgb(255 255 255 / 42%);
+}
+
+.upload-draft-reminder__discard:hover {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.upload-draft-reminder__main:focus-visible,
+.upload-draft-reminder__discard:focus-visible {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: 2px;
+}
+
+@keyframes upload-draft-reminder-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 800px) {
+  .upload-draft-reminder {
+    right: 12px;
+    bottom: 88px;
+    left: 12px;
+    width: auto;
+  }
+
+  .upload-draft-reminder__main {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+
+  .upload-draft-reminder__preview {
+    width: 84px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upload-draft-reminder {
+    animation: none;
+  }
+}
+

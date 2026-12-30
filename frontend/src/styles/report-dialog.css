@@ -1,0 +1,119 @@
+.report-dialog__content {
+  padding-top: 16px;
+}
+
+.report-dialog__content fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.report-dialog__content legend {
+  margin-bottom: 12px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.report-dialog__reasons {
+  display: grid;
+  gap: 8px;
+}
+
+.report-dialog__reasons label {
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border-radius: var(--radius-control-compact);
+  background: var(--color-surface);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.report-dialog__reasons label:hover,
+.report-dialog__reasons label.is-selected {
+  background: var(--color-surface-hover);
+}
+
+.report-dialog__reasons input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.report-dialog__radio {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--color-text-muted);
+  border-radius: 50%;
+}
+
+.report-dialog__radio::after {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-accent-bright);
+  content: '';
+  opacity: 0;
+  transform: scale(.6);
+}
+
+.report-dialog__reasons input:checked + .report-dialog__radio {
+  border-color: var(--color-accent-bright);
+}
+
+.report-dialog__reasons input:checked + .report-dialog__radio::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.report-dialog__reasons label:has(input:focus-visible) {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: 2px;
+}
+
+.report-dialog__submit {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 16px;
+  border-radius: var(--radius-control-compact);
+  background: var(--color-accent);
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.report-dialog__submit:hover:not(:disabled) {
+  background: var(--color-accent-bright);
+}
+
+.report-dialog__submit:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.report-dialog__submit:focus-visible {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: 3px;
+}
+
+@media (max-width: 800px), (hover: none) and (pointer: coarse) {
+  .report-dialog__content {
+    padding-top: 8px;
+  }
+
+  .report-dialog__reasons label {
+    min-height: 54px;
+  }
+
+  .report-dialog__submit {
+    min-height: 54px;
+  }
+}

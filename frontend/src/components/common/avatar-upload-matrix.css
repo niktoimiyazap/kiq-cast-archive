@@ -1,0 +1,26 @@
+.avatar-upload-matrix {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.avatar-upload-matrix__cell {
+  background: rgb(17 17 17 / 80%);
+  animation: avatar-matrix-reveal 1.55s ease-out both;
+  animation-delay: calc(var(--cell-index) * 12ms);
+}
+
+@keyframes avatar-matrix-reveal {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-upload-matrix__cell { animation: none; opacity: 0; }
+}

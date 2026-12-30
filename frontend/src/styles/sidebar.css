@@ -1,0 +1,263 @@
+.app-sidebar {
+  position: fixed;
+  z-index: 15;
+  left: 0;
+  top: var(--header-height);
+  bottom: 0;
+  width: var(--sidebar-width);
+  padding: 10px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: var(--chrome-bg);
+}
+
+.app-sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+.app-sidebar__nav,
+.app-sidebar__creators,
+.app-sidebar__socials {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-sidebar__nav {
+  position: relative;
+}
+
+.app-sidebar__nav > .tooltip {
+  width: 76px;
+  height: 42px;
+  flex: 0 0 42px;
+}
+
+.app-sidebar__active-indicator {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 76px;
+  height: 42px;
+  border-radius: 16px;
+  background: #6200ea;
+  transform: translateY(calc(var(--active-index) * 52px));
+  opacity: var(--main-active);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.app-sidebar__nav-item {
+  position: relative;
+  z-index: 1;
+  width: 76px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--page-bg);
+  transition: background-color 160ms ease;
+}
+
+.app-sidebar__nav-item img {
+  width: 76px;
+  height: 42px;
+  transition:
+    filter 180ms ease,
+    transform 180ms ease;
+}
+
+.app-sidebar__nav-label {
+  display: none;
+}
+
+.app-sidebar__nav-item[data-page="authors"] {
+  display: none;
+}
+
+.app-sidebar__nav-item[aria-current="page"] img {
+  filter: brightness(0) invert(1);
+}
+
+.app-sidebar__nav-item[aria-current="page"] {
+  background: transparent;
+}
+
+.app-sidebar__nav-item[aria-disabled="true"] {
+  opacity: .36;
+  cursor: default;
+}
+
+.app-sidebar__nav-item:not([aria-current="page"]):not([aria-disabled="true"]):hover {
+  background: #242424;
+}
+
+.app-sidebar__nav-item:not([aria-disabled="true"]):active img {
+  transform: scale(0.9);
+}
+
+.app-sidebar__wide-item,
+.app-sidebar__socials a {
+  width: 76px;
+  height: 42px;
+  flex: 0 0 auto;
+}
+
+.app-sidebar__wide-item img {
+  width: 76px;
+  height: 42px;
+}
+
+.app-sidebar__wide-item {
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--page-bg);
+  transition: background-color 160ms ease;
+}
+
+.app-sidebar__wide-item:hover {
+  background: #242424;
+}
+
+.app-sidebar__wide-item[aria-current="page"] {
+  background: #6200ea;
+}
+
+.app-sidebar__wide-item[aria-current="page"] img {
+  filter: brightness(0) invert(1);
+}
+
+.app-sidebar__separator {
+  width: calc(100% + 20px);
+  height: 1px;
+  margin: 10px 0;
+  transform: translateX(-10px);
+  background: var(--page-bg);
+}
+
+.app-sidebar__creators {
+  margin-top: 10px;
+}
+
+.app-sidebar__avatar {
+  width: 42px;
+  height: 42px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.app-sidebar__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.app-sidebar__socials a {
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--page-bg);
+}
+
+.app-sidebar__socials img {
+  width: 27px;
+  height: 27px;
+}
+
+@media (max-width: 800px) {
+  .app-sidebar {
+    inset: auto 0 0;
+    width: 100%;
+    height: calc(68px + env(safe-area-inset-bottom));
+    padding: 4px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    overflow: visible;
+    border-top: 1px solid rgb(255 255 255 / 5%);
+    background: rgb(20 20 20 / 97%);
+    backdrop-filter: blur(14px);
+  }
+
+  .app-sidebar__nav {
+    width: min(100%, 440px);
+    height: 58px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 2px;
+    margin: 0 auto;
+  }
+
+  .app-sidebar__active-indicator {
+    display: none;
+  }
+
+  .app-sidebar__nav > .tooltip {
+    width: 100%;
+    height: 58px;
+  }
+
+  .app-sidebar__nav .app-sidebar__nav-item {
+    width: 100%;
+    height: 58px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    border-radius: 10px;
+    background: transparent;
+  }
+
+  .app-sidebar__nav .app-sidebar__nav-item[data-page="authors"] {
+    display: flex;
+  }
+
+  .app-sidebar__nav .app-sidebar__nav-item img {
+    width: 70px;
+    height: 34px;
+    max-width: none;
+    flex: 0 0 34px;
+    object-fit: contain;
+    border-radius: 0;
+    transition: filter 150ms ease, transform 150ms ease, opacity 150ms ease;
+  }
+
+  .app-sidebar__nav-label {
+    display: block;
+    max-width: 100%;
+    color: rgb(255 255 255 / 58%);
+    font-size: 9.5px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .app-sidebar__nav .app-sidebar__nav-item[aria-current="page"] {
+    background: transparent;
+  }
+
+  .app-sidebar__nav .app-sidebar__nav-item[aria-current="page"] img {
+    filter: brightness(0) invert(1);
+  }
+
+  .app-sidebar__nav .app-sidebar__nav-item[aria-current="page"] .app-sidebar__nav-label {
+    color: #fff;
+  }
+
+  .app-sidebar__nav .app-sidebar__nav-item[aria-disabled="true"] {
+    opacity: .48;
+  }
+
+  .app-sidebar__nav .app-sidebar__nav-item:active img {
+    transform: scale(.92);
+  }
+
+  .app-sidebar > .app-sidebar__wide-item,
+  .app-sidebar > .app-sidebar__separator,
+  .app-sidebar__creators,
+  .app-sidebar__socials {
+    display: none;
+  }
+}

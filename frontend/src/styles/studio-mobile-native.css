@@ -1,0 +1,639 @@
+/* KIQ Cast mobile authoring: the only final mobile layout layer.
+   The desktop video editor and studio table retain their original layouts. */
+
+.studio-content-row__meta {
+  display: contents;
+}
+
+.studio-content-row__meta > span {
+  min-width: 0;
+  color: var(--studio-muted);
+  font-size: var(--text-sm);
+}
+
+.studio-content-row__meta svg {
+  display: none;
+}
+
+@media (max-width: 1100px) and (min-width: 801px) {
+  .studio-content-row__meta > span {
+    font-size: var(--text-xs);
+  }
+
+  .studio-content-row__meta > span:nth-child(2) {
+    text-align: right;
+  }
+}
+
+@media (max-width: 800px) {
+  /* Shared editor: remove legacy mobile grid ordering, sizes and spacing. */
+  .upload-video-modal--details .modal__panel,
+  .upload-video-modal--details.kiq-video-editor .modal__panel {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 720px);
+    height: min(92dvh, 800px);
+    max-height: calc(100dvh - 20px);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .upload-video-modal--details .modal__header,
+  .upload-video-modal--details.kiq-video-editor .modal__header {
+    flex: 0 0 auto;
+    padding: 18px 18px 12px;
+  }
+
+  .upload-video-modal--details .pm-upload-form,
+  .upload-video-modal--details.kiq-video-editor .pm-upload-form {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .upload-video-modal--details .pm-upload-details-body,
+  .upload-video-modal--details.kiq-video-editor .pm-upload-details-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 12px 18px 20px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .upload-video-modal--details .pm-upload-details,
+  .upload-video-modal--details.kiq-video-editor .pm-upload-details {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .upload-video-modal--details .pm-upload-summary,
+  .upload-video-modal--details.kiq-video-editor .pm-upload-summary {
+    position: static;
+    order: -1;
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    box-sizing: border-box;
+    border-radius: var(--radius-control-compact);
+    background: var(--color-surface);
+  }
+
+  .upload-video-modal--details .pm-preview-heading {
+    display: none;
+  }
+
+  .upload-video-modal--details .pm-upload-preview {
+    width: 112px;
+    height: 63px;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+  }
+
+  .upload-video-modal--details .pm-upload-fields,
+  .upload-video-modal--details.kiq-video-editor .pm-upload-fields {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    order: 0;
+    gap: 17px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .upload-video-modal--details .pm-upload-fields > .pm-field,
+  .upload-video-modal--details.kiq-video-editor .pm-upload-fields > .pm-field:nth-child(n) {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    order: 0;
+    flex: 0 0 auto;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .upload-video-modal--details .pm-section-heading {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .upload-video-modal--details .pm-section-heading--secondary {
+    margin-top: 5px;
+  }
+
+  .upload-video-modal--details .pm-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    font-size: 16px;
+  }
+
+  .upload-video-modal--details .pm-textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 104px;
+    font-size: 16px;
+  }
+
+  .upload-video-modal--details .pm-cover-tiles {
+    width: 100%;
+    max-width: none;
+    gap: 12px;
+  }
+
+  .upload-video-modal--details .kve-video-link {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    gap: 6px;
+  }
+
+  .upload-video-modal--details .kve-video-link__control {
+    min-width: 0;
+    width: 100%;
+    padding: 3px;
+    box-sizing: border-box;
+    background: var(--color-chrome);
+  }
+
+  .upload-video-modal--details .kve-video-link__control input {
+    min-width: 0;
+    width: 0;
+    flex: 1 1 auto;
+    color: var(--color-text);
+    font-size: 13px;
+  }
+
+  .upload-video-modal--details .kve-video-link__control button,
+  .upload-video-modal--details .kve-video-link__control a {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .upload-video-modal--details .pm-upload-status {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .upload-video-modal--details .pm-upload-status__headline {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .upload-video-modal--details .pm-upload-status__headline strong {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .upload-video-modal--details .pm-upload-footer,
+  .upload-video-modal--details.kiq-video-editor .pm-upload-footer {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    min-height: 0;
+    padding: 12px 18px max(14px, env(safe-area-inset-bottom));
+    background: var(--color-chrome);
+  }
+
+  .upload-video-modal--details .pm-upload-footer__actions,
+  .upload-video-modal--details.kiq-video-editor .pm-upload-footer__actions {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    margin: 0;
+  }
+
+  .upload-video-modal--details .pm-upload-footer__actions > button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 46px;
+    font-weight: 600;
+  }
+
+  /* The age selection is content-sized, unlike the full editing form. */
+  .upload-video-modal--details.upload-video-modal--age .modal__panel,
+  .upload-video-modal--details.upload-video-modal--age.kiq-video-editor .modal__panel {
+    height: auto;
+    max-height: min(88dvh, 580px);
+  }
+
+  .upload-video-modal--details.upload-video-modal--age .pm-upload-form,
+  .upload-video-modal--details.upload-video-modal--age.kiq-video-editor .pm-upload-form,
+  .upload-video-modal--details.upload-video-modal--age .pm-upload-details-body,
+  .upload-video-modal--details.upload-video-modal--age.kiq-video-editor .pm-upload-details-body {
+    flex: 0 1 auto;
+  }
+
+  .upload-video-modal--details.upload-video-modal--age .pm-upload-details-body {
+    padding-top: 4px;
+    padding-bottom: 14px;
+  }
+
+  .upload-video-modal--details .pm-age-stage {
+    gap: 12px;
+  }
+
+  /* Studio content behaves as a compact list, not a four-column desktop table. */
+  .studio-content-table {
+    display: grid;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .studio-content-table__head {
+    display: none;
+  }
+
+  .studio-content-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px 6px;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 12px;
+    box-sizing: border-box;
+    border-radius: var(--radius-card-mobile);
+    background: var(--studio-panel);
+  }
+
+  .studio-content-row__video {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .studio-content-row__video img,
+  .studio-content-row__thumb {
+    display: block;
+    width: 104px;
+    height: 59px;
+    border-radius: 9px;
+    object-fit: cover;
+  }
+
+  .studio-content-row__video > div {
+    gap: 4px;
+    align-content: center;
+  }
+
+  .studio-content-row__video .studio-content-row__pending-heading {
+    min-width: 0;
+  }
+
+  .studio-content-row__video strong {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .studio-content-row__video > div > span {
+    display: none;
+  }
+
+  .studio-content-row__video .studio-content-row__access {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  .studio-content-row__meta {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    min-width: 0;
+  }
+
+  .studio-content-row__meta > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--studio-muted);
+    font-size: 12px;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .studio-content-row__meta svg {
+    display: block;
+    flex: 0 0 auto;
+    opacity: .65;
+  }
+
+  .studio-content-row__actions {
+    display: flex;
+    grid-column: 2;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .studio-content-row__actions a,
+  .studio-content-row__actions button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 35px;
+    width: 35px;
+    height: 35px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--studio-panel-hover);
+    color: var(--studio-text);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .studio-content-row__actions a:active,
+  .studio-content-row__actions button:active {
+    background: var(--color-surface-hover);
+    transform: scale(.96);
+  }
+
+  .studio-content-row__actions :is(a, button):focus-visible {
+    outline: 2px solid var(--color-accent-bright);
+    outline-offset: -2px;
+  }
+
+  .studio-video-list,
+  .studio-comments,
+  .studio-ranking,
+  .studio-playlists {
+    gap: 8px;
+  }
+
+  .studio-video-row {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    min-height: 0;
+    margin: 0;
+    padding: 10px;
+    border-radius: var(--radius-control-compact);
+    background: var(--studio-panel);
+  }
+
+  .studio-video-row img {
+    width: 96px;
+    height: 54px;
+    border-radius: 8px;
+  }
+
+  .studio-video-row__copy {
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .studio-video-row__copy strong {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .studio-video-row__copy span {
+    font-size: 12px;
+  }
+
+  .studio-video-row__views {
+    display: none;
+  }
+
+  .studio-overview-video {
+    margin-inline: 0;
+  }
+
+  .studio-comment {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    align-items: start;
+    min-height: 0;
+    gap: 10px;
+    padding: 12px;
+    border-radius: var(--radius-control-compact);
+    background: var(--studio-panel);
+  }
+
+  .studio-comment > img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .studio-comment__body {
+    display: grid;
+    min-width: 0;
+    gap: 6px;
+  }
+
+  .studio-comment__meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 3px 10px;
+  }
+
+  .studio-comment__meta strong {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .studio-comment__meta span {
+    font-size: 11px;
+  }
+
+  .studio-comment p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .studio-comment a {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .studio-ranking__row {
+    min-height: 0;
+    padding: 10px;
+    border-radius: var(--radius-control-compact);
+    background: var(--studio-panel);
+  }
+
+  .studio-playlists {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .studio-playlist-row {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr) 18px;
+    align-items: center;
+    gap: 12px;
+    min-height: 0;
+    padding: 10px;
+    background: var(--studio-panel);
+  }
+
+  .studio-playlist-row > img {
+    width: 100px;
+    height: 56px;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+  }
+
+  .studio-playlist-row > div {
+    min-width: 0;
+    padding: 0;
+    gap: 5px;
+  }
+
+  .studio-playlist-row > svg {
+    position: static;
+    width: 17px;
+    height: 17px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Full-height details page with safe-area footer; age selection stays compact. */
+  .upload-video-modal--details {
+    padding: 0;
+  }
+
+  .upload-video-modal--details .modal__panel,
+  .upload-video-modal--details.kiq-video-editor .modal__panel {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+
+  .upload-video-modal--details .modal__header,
+  .upload-video-modal--details.kiq-video-editor .modal__header {
+    padding: max(18px, env(safe-area-inset-top)) 16px 12px;
+  }
+
+  .upload-video-modal--details .pm-upload-details-body,
+  .upload-video-modal--details.kiq-video-editor .pm-upload-details-body {
+    padding: 10px 16px 24px;
+  }
+
+  .upload-video-modal--details .pm-upload-footer,
+  .upload-video-modal--details.kiq-video-editor .pm-upload-footer {
+    padding: 10px 16px max(12px, env(safe-area-inset-bottom));
+  }
+
+  .upload-video-modal--details.upload-video-modal--age {
+    place-items: end center;
+    padding: 0;
+  }
+
+  .upload-video-modal--details.upload-video-modal--age .modal__panel,
+  .upload-video-modal--details.upload-video-modal--age.kiq-video-editor .modal__panel {
+    width: 100%;
+    height: auto;
+    max-height: min(85dvh, 560px);
+    border-radius: var(--radius-banner-mobile) var(--radius-banner-mobile) 0 0;
+  }
+
+  .upload-video-modal--details.upload-video-modal--age .pm-upload-form,
+  .upload-video-modal--details.upload-video-modal--age.kiq-video-editor .pm-upload-form,
+  .upload-video-modal--details.upload-video-modal--age .pm-upload-details-body,
+  .upload-video-modal--details.upload-video-modal--age.kiq-video-editor .pm-upload-details-body {
+    flex: 0 1 auto;
+  }
+
+  .upload-video-modal--details.upload-video-modal--age .pm-upload-details-body {
+    padding: 4px 16px 14px;
+  }
+
+  .upload-video-modal--details.upload-video-modal--age .pm-upload-footer {
+    min-height: 0;
+    padding: 10px 16px max(14px, env(safe-area-inset-bottom));
+  }
+
+  .studio-content {
+    padding-inline: 12px;
+  }
+
+  .studio-panel--full {
+    padding: 0;
+  }
+
+  .studio-content-row {
+    padding: 11px;
+  }
+
+  .studio-content-row__video {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .studio-content-row__video img {
+    width: 96px;
+    height: 54px;
+  }
+}
+
+@media (max-width: 360px) {
+  .studio-content-row__actions {
+    gap: 2px;
+  }
+
+  .studio-content-row__actions a,
+  .studio-content-row__actions button {
+    width: 32px;
+    height: 34px;
+    flex-basis: 32px;
+  }
+
+  .studio-content-row__meta {
+    gap: 3px 6px;
+  }
+
+  .upload-video-modal--details .pm-upload-summary {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .upload-video-modal--details .pm-upload-preview {
+    width: 96px;
+    height: 54px;
+  }
+}
